@@ -13,7 +13,10 @@ let failedReports = [];
 function runNext() {
     if (countries.length > 0) {
         let countryCode = countries.pop();
-        fs.mkdirSync('./reports/' + countryCode, { recursive: true });
+        // Node 8 doesn't support mkdirSync's recursive option, so would fail if the directory exists.
+        if (!fs.existsSync('./reports/' + countryCode)) {
+            fs.mkdirSync('./reports/' + countryCode);
+        }
         let localeSuffix = locale == 'en' ? '' : '.' + locale;
         running = fs.createWriteStream('./reports/' + countryCode + '/GBIF_CountryReport_' + countryCode + localeSuffix + '.pdf');
         running.on('finish', function() {

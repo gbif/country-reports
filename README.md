@@ -45,7 +45,7 @@ Produces the activity reports shown on the GBIF country/area pages, for example 
 
 The usual process when producing annual analytics reports is
 
-1. Update URLs in `config.js`, for example to use UAT analytics results if these are not yet in production, and rebuild the Docker image.
+1. Update URLs in `config.js`, for example to use test environment analytics results if these are not yet in production, and rebuild the Docker image.
 2. Run the reports using the most recent Docker image, they should be output to the `reports/` directory.
    ```
    docker run --env OWNER=$(id -u):$(id -g) --volume $PWD/reports/:/usr/src/app/reports --volume $PWD/cached-data/:/usr/src/app/cached-data --rm --name country-reports --interactive --tty docker.gbif.org/country-reports:2024-01

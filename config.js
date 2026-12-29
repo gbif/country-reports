@@ -11,5 +11,5 @@ module.exports = {
     API_BASE_URL_STATS: CACHING_PROXY_PREFIX + 'http/api.gbif.org/v1/',
 
     HIGHCHARTS_SERVER_URL: 'http://127.0.0.1:7801', // 'http://export.highcharts.com/'
-    CONTENTFUL_SEARCH_URL: CACHING_PROXY_PREFIX + 'http/cms-search.gbif.org:9200/'
+    CONTENTFUL_SEARCH_URL: CACHING_PROXY_PREFIX + 'http/core-search-1.gbif.org:31676/'
 };
