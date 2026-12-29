@@ -509,18 +509,18 @@ function selectedTaxonomicGroups(doc, options) {
 
         doc.font('Arial').text(options.i18n.__('mammals') + ' = ' + options.i18n.__('taxonRank.class'), 55, 465 + options.Y_OFFSET, {width: 120, continued: true}).font('Arial-Italic').text(' Mammalia');
         doc.font('Arial').text(options.i18n.__('birds') + ' = ' + options.i18n.__('taxonRank.class'), {width: 120, continued: true}).font('Arial-Italic').text(' Aves');
-        doc.font('Arial').text(options.i18n.__('bonyFish') + ' = ' + options.i18n.__('taxonRank.superclass'), {width: 120, continued: true}).font('Arial-Italic').text(' Osteichthyes', {continued: true}).font('Arial').text(' p.p.');
+        doc.font('Arial').text(options.i18n.__('bonyFish') + ' = ' + options.i18n.__('taxonRank.gigaclass'), {width: 120, continued: true}).font('Arial-Italic').text(' Actinopterygii & Sarcopterygii');
         doc.font('Arial').text(options.i18n.__('amphibians') + ' = ' + options.i18n.__('taxonRank.class'), {width: 120, continued: true}).font('Arial-Italic').text(' Amphibia');
 
         doc.font('Arial').text(options.i18n.__('insects') + ' = ' + options.i18n.__('taxonRank.class'), 175, 465 + options.Y_OFFSET, {width: 120, continued: true}).font('Arial-Italic').text(' Insecta');
-        doc.font('Arial').text(options.i18n.__('reptiles') + ' = ' + options.i18n.__('taxonRank.class'), {width: 120, continued: true}).font('Arial-Italic').text(' Testudines, Sphenodontia, Squamata & Crocodylia');
+        doc.font('Arial').text(options.i18n.__('reptiles') + ' = ' + options.i18n.__('taxonRank.class'), {width: 120, continued: true}).font('Arial-Italic').text(' Reptilia');
         doc.font('Arial').text(options.i18n.__('molluscs') + ' = ' + options.i18n.__('taxonRank.phylum'), {width: 120, continued: true}).font('Arial-Italic').text(' Mollusca');
+        doc.font('Arial').text(options.i18n.__('arachnids') + ' = ' + options.i18n.__('taxonRank.class'), {width: 120, continued: true}).font('Arial-Italic').text(' Arachnida');
 
-        doc.font('Arial').text(options.i18n.__('arachnids') + ' = ' + options.i18n.__('taxonRank.class'), 300, 465 + options.Y_OFFSET, {width: 120, continued: true}).font('Arial-Italic').text(' Arachnida');
-        doc.font('Arial').text(options.i18n.__('floweringPlants') + ' = ' + options.i18n.__('taxonRank.phylum'), {width: 120, continued: true}).font('Arial-Italic').text(' Magnoliophyta');
-        doc.font('Arial').text(options.i18n.__('gymnosperms') + ' = ' + options.i18n.__('taxonRank.superclass'), {width: 120, continued: true}).font('Arial-Italic').text(' Gymnospermae');
+        doc.font('Arial').text(options.i18n.__('floweringPlants') + ' = ' + options.i18n.__('taxonRank.class'), 300, 465 + options.Y_OFFSET, {width: 120, continued: true}).font('Arial-Italic').text(' Magnoliopsida & Liliopsida');
+        doc.font('Arial').text(options.i18n.__('gymnosperms') + ' = ' + options.i18n.__('taxonRank.class'), {width: 120, continued: true}).font('Arial-Italic').text(' Pinopsida, Cycadopsida & Ginkgoopsida');
 
-        doc.font('Arial').text(options.i18n.__('ferns') + ' = ' + options.i18n.__('taxonRank.phylum'), 425, 465 + options.Y_OFFSET, {width: 120, continued: true}).font('Arial-Italic').text(' Pteridophyta');
+        doc.font('Arial').text(options.i18n.__('ferns') + ' = ' + options.i18n.__('taxonRank.class'), 425, 465 + options.Y_OFFSET, {width: 120, continued: true}).font('Arial-Italic').text(' Polypodiopsida');
         doc.font('Arial').text(options.i18n.__('mosses') + ' = ' + options.i18n.__('taxonRank.phylum'), {width: 120, continued: true}).font('Arial-Italic').text(' Bryophyta');
         doc.font('Arial').text(options.i18n.__('sacFungi') + ' = ' + options.i18n.__('taxonRank.phylum'), {width: 120, continued: true}).font('Arial-Italic').text(' Ascomycota');
         doc.font('Arial').text(options.i18n.__('basidiomycota') + ' = ' + options.i18n.__('taxonRank.phylum'), {width: 120, continued: true}).font('Arial-Italic').text(' Basidiomycota');

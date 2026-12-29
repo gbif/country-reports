@@ -80,7 +80,7 @@
 	"noDataAvailable": "No data available",
 	"taxonRank": {
 		"class": "Class",
-		"superclass": "Superclass",
+		"gigaclass": "Gigaclass",
 		"phylum": "Phylum"
 	},
 	"country": {

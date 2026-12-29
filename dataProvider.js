@@ -5,6 +5,7 @@ const csv = require('fast-csv');
 const eventToPromise = require('event-to-promise');
 const elasticQueryTemplates = require('./elasticQueryTemplates');
 const moment = require('moment');
+const CHECKLIST_KEY = require('./enums').CHECKLIST_KEY;
 const KINGDOMS = require('./enums').KINGDOMS;
 const SELECTED_TAXONOMIC_GROUPS = require('./enums').SELECTED_TAXONOMIC_GROUPS;
 const API_BASE_URL = require('./config').API_BASE_URL;
@@ -240,45 +241,28 @@ function getSelectedCountryPublications(countryCode, year) {
     });
 }
 
-function getCountryOccurencesByKingdom(countryCode, year) {
-    return rp({method: 'GET', uri: API_BASE_URL + 'occurrence/search?country=' + countryCode + '&facet=kingdomKey&limit=0', json: true})
-        .then(function(res) {
-            let k = _.zipObject(KINGDOMS, _.map(KINGDOMS, function() {
-                return 0
-                    ;
-            }));
-
-            _.each(res.facets[0].counts, function(f) {
-                let key = KINGDOMS[parseInt(f.name)];
-                k[key] = f.count;
+// Counts the occurrences in a country for each of the given {name, key} taxa, returning a map of name to count.
+function getCountsByTaxon(countryCode, taxa) {
+    let promises = _.map(taxa, function(t) {
+        let taxonQueryParam = _.castArray(t.key).join('&taxonKey=');
+        return rp({method: 'GET', uri: API_BASE_URL + 'occurrence/search?country=' + countryCode + '&checklistKey=' + CHECKLIST_KEY + '&taxonKey=' + taxonQueryParam + '&limit=0', json: true})
+            .then(function(res) {
+                return res.count;
             });
-            return k;
-        }).catch(function(err) {
-            console.log(err);
-        });
-}
-
-function getCountsForSelectedtaxonomicGroups(countryCode) {
-    let promises = [];
-
-    _.each(SELECTED_TAXONOMIC_GROUPS, function(g) {
-        let taxonQueryParam = (_.isArray(g.key)) ? g.key.join('&taxon_key=') : g.key;
-        promises.push(
-            rp({method: 'GET', uri: API_BASE_URL + 'occurrence/search?country=' + countryCode + '&taxon_key=' + taxonQueryParam + '&limit=0', json: true})
-                .then(function(res) {
-                    g.count = res.count;
-                    return g;
-                }));
     });
-    let taxonocccounts = {};
-    return Promise.all(promises).then(function(res) {
-        for (let i = 0; i < res.length; i++) {
-            taxonocccounts[res[i].name] = res[i].count;
-        }
-        return taxonocccounts;
+    return Promise.all(promises).then(function(counts) {
+        return _.zipObject(_.map(taxa, 'name'), counts);
     }).catch(function(err) {
         console.log(err);
     });
+}
+
+function getCountryOccurencesByKingdom(countryCode) {
+    return getCountsByTaxon(countryCode, KINGDOMS);
+}
+
+function getCountsForSelectedtaxonomicGroups(countryCode) {
+    return getCountsByTaxon(countryCode, SELECTED_TAXONOMIC_GROUPS);
 }
 
 function getMostRecentDatasets(countryCode) {

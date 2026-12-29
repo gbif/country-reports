@@ -1,19 +1,31 @@
 module.exports = {
-    KINGDOMS: ['Unknown', 'Animalia', 'Archaea', 'Bacteria', 'Chromista', 'Fungi', 'Plantae', 'Protozoa', 'Virus'],
-    SELECTED_TAXONOMIC_GROUPS: [
-        {name: 'mammals', key: 359},
-        {name: 'birds', key: 212},
-        {name: 'bonyfish', key: [1103, 1104, 494, 495, 1105, 496, 497, 1106, 498, 499, 1107, 537, 538, 1153, 547, 1162, 548, 549, 550, 1163, 1164, 1165, 1166, 1167, 1305, 1067, 1306, 1307, 1308, 1068, 1069, 587, 1310, 588, 589, 1311, 1312, 1313, 590, 708, 890, 774, 889, 773, 772, 888, 765, 879]},
-        {name: 'amphibians', key: 131},
-        {name: 'insects', key: 216},
-        {name: 'reptiles', key: [11418114, 11569602, 11592253, 11493978]},
-        {name: 'molluscs', key: 52},
-        {name: 'arachnids', key: 367},
-        {name: 'floweringplants', key: [220, 196]},
-        {name: 'gymnosperms', key: [194, 244, 228, 282]},
-        {name: 'ferns', key: [7228684, 246, 7228682, 7219203]},
-        {name: 'mosses', key: 35},
-        {name: 'sacfungi', key: 95},
-        {name: 'basidiomycota', key: 34}]
-};
+    CHECKLIST_KEY: '7ddf754f-d193-4cc9-b351-99906754a03b',
 
+    // COL-XR divides the archaea, bacteria and viruses into many kingdoms, so the domain (or root) taxon is used for these.
+    KINGDOMS: [
+        {name: 'Unknown', key: 'S'}, // incertae sedis
+        {name: 'Animalia', key: 'N'},
+        {name: 'Archaea', key: 'CRLT8'}, // Domain
+        {name: 'Bacteria', key: 'CRRY6'}, // Domain
+        {name: 'Chromista', key: 'C'},
+        {name: 'Fungi', key: 'F'},
+        {name: 'Plantae', key: 'P'},
+        {name: 'Protozoa', key: 'Z'},
+        {name: 'Virus', key: 'L2TCC'} // Viruses, unranked
+    ],
+    SELECTED_TAXONOMIC_GROUPS: [
+        {name: 'mammals', key: '6224G'},
+        {name: 'birds', key: 'V2'},
+        {name: 'bonyfish', key: ['8VR36', '8VSMX']}, // Actinopterygii, Sarcopterygii (which excludes Tetrapoda in COL-XR)
+        {name: 'amphibians', key: 'PH'},
+        {name: 'insects', key: 'H6'},
+        {name: 'reptiles', key: 'RP'},
+        {name: 'molluscs', key: 'M2L'},
+        {name: 'arachnids', key: 'CCQKT'},
+        {name: 'floweringplants', key: ['MG', 'L2L']}, // Magnoliopsida, Liliopsida
+        {name: 'gymnosperms', key: ['C7ZVJ', 'BT', 'CGVH9']}, // Pinopsida (includes Gnetales), Ginkgoopsida, Cycadopsida
+        {name: 'ferns', key: 'GV'}, // Polypodiopsida (includes Equisetales, Marattiales, Psilotales)
+        {name: 'mosses', key: 'BJ5TM'},
+        {name: 'sacfungi', key: 'SM'},
+        {name: 'basidiomycota', key: 'BM'}]
+};

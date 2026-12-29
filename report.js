@@ -66,7 +66,7 @@ function runReport(options) {
     let promises = [
         dataProvider.getPublicationsGlobal(8, year),
         dataProvider.getSelectedCountryPublications(countryCode, year),
-        dataProvider.getCountryOccurencesByKingdom(countryCode, year),
+        dataProvider.getCountryOccurencesByKingdom(countryCode),
         rp({method: 'GET', uri: ANALYTICS_COUNTRY_BASEURL + countryCode + '/about/figure/occ_kingdom.png', encoding: null}),
         rp({method: 'GET', uri: ANALYTICS_COUNTRY_BASEURL + countryCode + '/publishedBy/figure/occ_kingdom.png', encoding: null}),
         dataProvider.getDownloadsByMonth(countryCode, year),
